@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#030614" />
+    <title>2026 → 2027 · Brisbane to Shanghai</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <main id="app" class="app-root">
+      <canvas id="sky-canvas" aria-label="Brisbane to Shanghai New Year Fireworks"></canvas>
+
+      <!-- Minimal top-right HUD -->
+      <header class="hud-top" aria-label="Playback Controls">
+        <button id="btn-music" class="hud-pill" type="button" aria-pressed="true">
+          Music: On
+        </button>
+        <button id="btn-sfx" class="hud-pill" type="button" aria-pressed="true">
+          SFX: On
+        </button>
+        <button id="btn-skip" class="hud-pill hud-skip hidden" type="button">
+          Skip
+        </button>
+      </header>
+
+      <!-- Intro Overlay -->
+      <section id="overlay-intro" class="overlay overlay-intro" aria-label="Welcome">
+        <div class="intro-content">
+          <p class="eyebrow">BRISBANE · SHANGHAI</p>
+          <h1 class="intro-title">2026 → 2027</h1>
+          <p class="intro-sub">A quiet sky across the water, just for tonight.</p>
+          <button id="btn-start" class="btn-primary" type="button">
+            Begin the Show
+          </button>
+        </div>
+      </section>
+
+      <!-- Countdown Overlay -->
+      <section id="overlay-countdown" class="overlay overlay-countdown hidden" aria-live="polite">
+        <span id="countdown-number" class="countdown-number">10</span>
+      </section>
+
+      <!-- Closing Card -->
+      <section id="overlay-closing" class="overlay overlay-closing hidden" aria-label="New Year Note">
+        <div class="glass-card closing-card">
+          <h2 class="closing-heading">Happy 2027, Shirley.</h2>
+          <p class="closing-body">
+            Couldn’t see fireworks this year, so I built you your own — from Brisbane to Shanghai.
+          </p>
+          <p class="closing-sub">Wishing you a calm, bright year ahead.</p>
+          <div class="closing-actions">
+            <button id="btn-enter-freeplay" class="btn-primary" type="button">
+              Light Your Own Sky
+            </button>
+            <button id="btn-replay-closing" class="btn-secondary" type="button">
+              Replay Show
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wish Popover (Free-Play) -->
+      <section id="wish-popover" class="wish-popover hidden" role="dialog" aria-label="Send a Wish">
+        <div class="wish-header">
+          <span class="wish-title">Send a 2027 Wish</span>
+          <button id="btn-wish-close" class="wish-close" type="button" aria-label="Close wish dialog">
+            ×
+          </button>
+        </div>
+        <input
+          id="wish-input"
+          class="wish-input"
+          type="text"
+          maxlength="24"
+          placeholder="Type up to 24 chars..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="wish-actions">
+          <button id="btn-wish-text" class="btn-wish-primary" type="button">
+            Launch as Sky Text
+          </button>
+          <button id="btn-wish-lantern" class="btn-wish-warm" type="button">
+            Release Lantern
+          </button>
+        </div>
+      </section>
+
+      <!-- Free-Play Bottom Glass Dock -->
+      <footer id="freeplay-dock" class="freeplay-dock hidden" aria-label="Fireworks Controls">
+        <p class="freeplay-hint">Tap left for Brisbane · right for Shanghai · center for both</p>
+        <div class="shell-row" role="group" aria-label="Shell Type">
+          <button class="shell-chip active" type="button" data-shell="random">Random</button>
+          <button class="shell-chip" type="button" data-shell="willow">Willow</button>
+          <button class="shell-chip" type="button" data-shell="chrysanthemum">Chrysanthemum</button>
+          <button class="shell-chip" type="button" data-shell="ring">Ring</button>
+          <button class="shell-chip" type="button" data-shell="crossette">Crossette</button>
+          <button class="shell-chip" type="button" data-shell="starburst">Starburst</button>
+        </div>
+        <div class="action-row">
+          <button id="btn-finale" class="dock-btn dock-btn-accent" type="button">Finale</button>
+          <button id="btn-wish-open" class="dock-btn dock-btn-warm" type="button">Wish</button>
+          <button id="btn-replay-dock" class="dock-btn" type="button">Replay</button>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
